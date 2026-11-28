@@ -1,24 +1,27 @@
 # DeepDDI-X
 
-DeepDDI-X predicts drug–drug interaction types and severity from drug names and molecular structures. This repository contains the inference code.
+DeepDDI-X predicts 210 drug–drug interaction types and three severity grades from molecular structures.
 
-## Installation
+## Environment
 
 ```bash
 conda env create -f environment.yml
-conda activate deepddi-x
+conda activate deepddix
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 ```
 
-## Data availability
+For CPU-only use on Linux, install PyTorch from `https://download.pytorch.org/whl/cpu` instead and train with `--device cpu` (omit `--gpu`).
 
-DrugBank and Drugs.com data used in this study, including datasets derived from these sources, are not publicly distributed. Running the example requires the matching model checkpoints, configuration files, and reference and annotation files under `data/`.
+## Data
+
+DrugBank and DDInter data are subject to their respective licenses. We do not redistribute these datasets. Please obtain the data from their original sources and follow the instructions in [data/README.md](data/README.md).
 
 ## Example
 
-Once the required files are available locally, run the following command from the repository root. Use a new or empty output directory.
-
 ```bash
-python run_DeepDDI.py -i DDI_input.txt -o output
+python prepare_data.py --validate-paper-counts
+python train_deepddix.py --device cuda --gpu 0
+python run_deepddix.py --device cpu -i ddi_input.txt -o output
 ```
 
-The final pair-level predictions are written to `output/unordered_pair_summary.tsv`.
+Training creates the model used for prediction. CPU and GPU use the same model and protocol.
