@@ -1,0 +1,2 @@
+name_a	smiles_a	name_b	smiles_b
+Example A	CCO	Example B	CCN
