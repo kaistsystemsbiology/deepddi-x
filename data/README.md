@@ -2,8 +2,8 @@
 
 ## Data sources
 
-- [DrugBank 5.1.13](https://portal.drugbank.com/releases/5-1-13) (2025-01-02): place `full_database_5113.xml` in `data/drugbank/`.
-- [DDInter](https://ddinter.scbdd.com/): place the eight original CSV files (A, B, D, H, L, P, R, V) in `data/ddinter/` without modifying their column headers. The release identifier of the study snapshot was not independently verified.
+- [DrugBank 5.1.13](https://portal.drugbank.com/releases/5-1-13) (2025-01-02): obtain the XML file through academic data access and place `full_database_5113.xml` in `data/drugbank/`.
+- [DDInter version 1.0](https://ddinter.scbdd.com/download/): place the eight original CSV files (A, B, D, H, L, P, R, V) in `data/ddinter/` without modifying their column headers.
 
 ## Preparation
 

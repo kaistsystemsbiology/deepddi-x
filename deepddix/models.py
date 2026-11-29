@@ -32,7 +32,7 @@ class FeatureStore:
         a=d['pair_a'][rows];b=d['pair_b'][rows]
         out={'rows':rows}
         if architecture != 'mlp_separate':
-            raise ValueError('Only the DeepDDI-X architecture is supported')
+            raise ValueError(f'Invalid architecture configuration: {architecture!r}')
         out.update(a_pca=torch.as_tensor(d['pca'][a],device=device),b_pca=torch.as_tensor(d['pca'][b],device=device))
         y,tm,sev,sm=self.targets(rows)
         out.update(y_type=torch.as_tensor(y,device=device),type_mask=torch.as_tensor(tm,device=device),
@@ -93,7 +93,7 @@ class PairModel(nn.Module):
         self.register_buffer('symmetric_type_mask', symmetry)
         severity_outputs = SeverityOutput.output_dimension(severity_head)
         if architecture != 'mlp_separate':
-            raise ValueError('Only the DeepDDI-X architecture is supported')
+            raise ValueError(f'Invalid architecture configuration: {architecture!r}')
         self.type_encoder = DenseDrugEncoder(pca_dim, dense_encoder_width, dense_encoder_dim, dropout)
         self.severity_encoder = copy.deepcopy(self.type_encoder)
         self.type_head = dense_head(4 * dense_encoder_dim, 2 * dense_encoder_dim,
