@@ -20,6 +20,8 @@ DrugBank version 5.1.13 and DDInter version 1.0 are required for data preparatio
 
 Source datasets and pretrained model weights are not distributed. Model weights and fitted molecular representations are generated locally.
 
+A [synthetic example](data/README.md#synthetic-example) is provided for software testing without the source databases.
+
 ## Example
 
 Complete the data preparation and review steps in [data/README.md](data/README.md) before training.

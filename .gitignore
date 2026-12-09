@@ -20,3 +20,17 @@
 !/deepddix/preprocessing.py
 !/deepddix/training.py
 !/deepddix/utils.py
+!/data/public/
+/data/public/*
+!/data/public/drugbank_toy.xml
+!/data/public/toy_pairs.txt
+!/data/public/ddinter/
+/data/public/ddinter/*
+!/data/public/ddinter/ddinter_toy_code_A.csv
+!/data/public/ddinter/ddinter_toy_code_B.csv
+!/data/public/ddinter/ddinter_toy_code_D.csv
+!/data/public/ddinter/ddinter_toy_code_H.csv
+!/data/public/ddinter/ddinter_toy_code_L.csv
+!/data/public/ddinter/ddinter_toy_code_P.csv
+!/data/public/ddinter/ddinter_toy_code_R.csv
+!/data/public/ddinter/ddinter_toy_code_V.csv

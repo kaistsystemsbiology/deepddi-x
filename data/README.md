@@ -30,3 +30,21 @@ The study dataset contains 210 interaction types, 1,185,597 unordered drug pairs
 Follow the root README. The default training protocol uses seeds 42, 43 and 44 with up to 60 epochs and early stopping.
 
 Trained models are saved in `runs/main/final_model_bundle/`. Prediction results are written to the specified output directory.
+
+## Synthetic example
+
+`data/public/` contains a synthetic DrugBank-format XML (100 records), eight synthetic DDInter-format CSV files, and example prediction inputs. These are fabricated test data, not source database records or clinical annotations. They do not reproduce the paper's results.
+
+```bash
+python prepare_data.py --xml data/public/drugbank_toy.xml --ddinter data/public/ddinter --root runs/toy
+```
+
+After `LOCAL_REVIEW_REQUIRED`, inspect the generated files as above. Rerun with the following command and enter `REVIEWED` after completing the review.
+
+```bash
+python prepare_data.py --xml data/public/drugbank_toy.xml --ddinter data/public/ddinter --root runs/toy --approve-reviewed --reviewer YOUR_IDENTIFIER
+python train_deepddix.py --root runs/toy --device cpu --epochs 2
+python run_deepddix.py --device cpu --bundle runs/toy/final_model_bundle -i data/public/toy_pairs.txt -o runs/toy_prediction
+```
+
+Use separate run directories and omit `--validate-paper-counts` for synthetic data.
